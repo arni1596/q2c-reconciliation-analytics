@@ -1,5 +1,7 @@
 # Quote-to-cash exception review
 
+Live report: https://q2c-reconciliation.pages.dev
+
 This project compares synthetic quote, order, and invoice records and flags discrepancies before the batch is treated as clean. Python applies the rules, Pandera checks the exported tables, and Evidence builds a static report from those tables through DuckDB.
 
 The records are fictional. Exposure on a finding is the amount under review. It is not a confirmed cash loss. One invoice can produce more than one finding, so the exposure totals are not additive loss.
@@ -31,6 +33,8 @@ cd reports && npm run sources && npm run build
 
 `make test`, `make validate`, and `make build` run the same checks. The static site is written to `reports/build`.
 
+Cloudflare Pages rejects files larger than 25 MiB, and the Evidence build includes larger DuckDB wasm files. After `npm run build`, run `node scripts/point-wasm-at-cdn.mjs` from `reports/`, then deploy `reports/build` to the `q2c-reconciliation` Pages project. The script points the site at the matching DuckDB 1.32.0 wasm files on jsDelivr.
+
 ## Tests
 
 `tests/test_q2c.py` uses a six-invoice fixture with hand-calculated totals: gross $482.50, credits $10.00, confirmed review exposure $126.25, and potential review exposure $80.00. A one-cent difference does not flag. A two-cent difference does. The generated batch is checked separately so every finding points at an invoice and no non-tax exposure exceeds that invoice.
@@ -42,4 +46,4 @@ cd reports && npm run sources && npm run build
 - A discount below the quote is recorded and is not compared with the invoice. A partial shipment is treated as a billing mismatch.
 - Duplicate detection trusts `duplicate_of`. It does not search for repeated amounts on its own.
 - The Evidence dropdown shows five options unless `reports/scripts/expand-dropdown.mjs` raises that limit after `npm ci`.
-- No public deployment is published from this repository.
+- The published report loads DuckDB wasm from jsDelivr because Cloudflare Pages rejects the local wasm files.

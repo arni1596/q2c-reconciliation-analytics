@@ -8,4 +8,4 @@ npm run sources
 npm run build
 ```
 
-The root README describes the rules, the tests, and the limitations.
+The root README describes the rules, the tests, the Cloudflare Pages deploy, and the limitations.

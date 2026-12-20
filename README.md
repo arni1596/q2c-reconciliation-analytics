@@ -1,53 +1,21 @@
 # Quote-to-cash exception review
 
-Repository: https://github.com/arni1596/q2c-reconciliation-analytics
+## What it does
 
-Live report: https://b6d9d6dc.q2c-reconciliation.pages.dev
+Compares fictional quotes, orders and invoices to flag charge, duplicate, tax and currency exceptions. Exports a validated Evidence report through DuckDB.
 
-Deployment alias: https://cursor-analytics-engineering.q2c-reconciliation.pages.dev
-
-This project compares synthetic quote, order, and invoice records and flags discrepancies before the batch is treated as clean. Python applies the rules, Pandera checks the exported tables, and Evidence builds a static report from those tables through DuckDB.
-
-The records are fictional. Exposure on a finding is the amount under review. It is not a confirmed cash loss. One invoice can produce more than one finding, so the exposure totals are not additive loss.
-
-## What it checks
-
-Each invoice carries a quote amount, an order amount, an invoice amount, a discount, tax, a credit, a purchase order, a currency, and an optional duplicate reference.
-
-- Pricing discrepancy: invoice amount differs from the quote by more than $0.01.
-- Billing mismatch: invoice amount differs from the order by more than $0.01.
-- Missing purchase order: the purchase order field is blank. This stays potential. Exposure is the invoice amount.
-- Duplicate invoice: `duplicate_of` points at another invoice in the same batch. Exposure is the repeated invoice amount. A reference to a missing invoice stops the run.
-- Tax discrepancy: posted tax differs from 8% of the invoice amount, rounded half up to the cent, by more than $0.01.
-- Currency mismatch: currency is not USD. This stays potential. Exposure is the invoice amount. Amounts are not converted.
-
-A missing invoice id, a repeated invoice id, a missing currency, a negative amount, a discount above the quote, or a credit above the invoice stops the run.
-
-Posted gross is the sum of invoice amounts. Posted net is gross minus credits. There is no separate cash ledger, so the project does not measure cash leakage. The latest generated batch has 25,000 invoices, posted gross $4,980,157.25, credits $1,937.78, posted net $4,978,219.47, and 775 findings. Confirmed review exposure is $26,109.47 and potential review exposure is $45,134.35. Those figures come from the generator seed in `src/q2c.py`. They are not company results.
-
-## Run it
+## Quickstart
 
 ```sh
-pip install -r requirements.txt
-cd reports && npm ci && cd ..
-python3 -m pytest -q
-python3 pipeline.py
-cd reports && npm run sources && npm run build
+python -m pip install -r requirements.txt && (cd reports && npm ci)
+make build
+python -m pytest -q && make validate
 ```
 
-`make test`, `make validate`, and `make build` run the same checks. The static site is written to `reports/build`.
+## Architecture & trade-offs
 
-Cloudflare Pages rejects files larger than 25 MiB, and the Evidence build includes larger DuckDB wasm files. After `npm run build`, run `node scripts/point-wasm-at-cdn.mjs` from `reports/`, then deploy `reports/build` to the `q2c-reconciliation` Pages project. The script points the site at the matching DuckDB 1.32.0 wasm files on jsDelivr.
+Python evaluates financial rules and Pandera validates tables before Evidence builds the report. Exposure is the amount under review, not cash loss; findings can overlap and currency is not converted. Duplicate references must exist. Partial shipments can flag a mismatch; discounts are recorded rather than independently reconciled. Cloudflare builds use `reports/scripts/point-wasm-at-cdn.mjs` to reference the matching DuckDB WASM files.
 
-## Tests
+## Live demo / proof
 
-`tests/test_q2c.py` uses a six-invoice fixture with hand-calculated totals: gross $482.50, credits $10.00, confirmed review exposure $126.25, and potential review exposure $80.00. A one-cent difference does not flag. A two-cent difference does. The generated batch is checked separately so every finding points at an invoice and no non-tax exposure exceeds that invoice.
-
-## Limitations
-
-- The batch is synthetic and deterministic. It is useful for checking the rules, not for estimating a real billing population.
-- Confirmed and potential exposure can overlap on one invoice. In the latest batch, 120 invoices have more than one finding.
-- A discount below the quote is recorded and is not compared with the invoice. A partial shipment is treated as a billing mismatch.
-- Duplicate detection trusts `duplicate_of`. It does not search for repeated amounts on its own.
-- The Evidence dropdown shows five options unless `reports/scripts/expand-dropdown.mjs` raises that limit after `npm ci`.
-- The published report loads DuckDB wasm from jsDelivr because Cloudflare Pages rejects the local wasm files.
+[Live report](https://b6d9d6dc.q2c-reconciliation.pages.dev) · [Rule tests](tests/test_q2c.py). The published synthetic batch contains 25,000 invoices and 775 findings.

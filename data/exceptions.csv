@@ -1,0 +1,13 @@
+order_id,rule,issue,certainty,severity,exposure,disposition
+1,R01,Contract-linked quote and order amounts differ,confirmed,high,25.00,human approval
+2,R02,Schedule frequency differs from contract,confirmed,high,,human approval
+3,R03,Approved mid-term amendment proration differs,confirmed,high,10.00,human approval
+4,R04,Usage has no posted invoice line,confirmed,high,42.00,human approval
+11,R04,Usage has no posted invoice line,potential,medium,,unresolved
+5,R05,Repeated posted charge needs review,potential,high,100.00,human approval
+6,R06,Standard order line has no schedule,confirmed,high,,human approval
+7,R07,Zero-dollar quote preserved,informational,info,,auto classify
+8,R08,Non-standard billing terms need evidence,potential,medium,,unresolved
+9,R09,Posted credit retained as a separate entry,informational,info,,auto classify
+10,R10,Missing or contradictory order evidence,potential,high,,unresolved
+13,R10,Missing or contradictory order evidence,potential,high,,unresolved

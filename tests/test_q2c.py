@@ -229,3 +229,10 @@ def test_blank_purchase_order_is_required_for_the_missing_po_finding():
     present = dict(FIXTURE[2])
     present["purchase_order_id"] = "PO-3"
     assert detect_exceptions([present]) == []
+
+
+@pytest.mark.parametrize("invalid", ["NaN", "Infinity", "-Infinity", "not-money", "-0.001", True])
+def test_malformed_or_negative_subcent_amount_is_rejected(invalid):
+    row = dict(FIXTURE[0], invoice_amount=invalid)
+    with pytest.raises(Q2CError):
+        detect_exceptions([row])

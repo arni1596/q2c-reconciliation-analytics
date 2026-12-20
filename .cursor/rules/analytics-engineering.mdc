@@ -5,10 +5,11 @@ alwaysApply: true
 
 # Analytics engineering
 
-- Label every report, export, and memo as synthetic enterprise data. The quote-to-invoice records are fictional.
+- Label every report and export as synthetic. The quote-to-cash records are fictional.
 - Do not present review exposure as collected cash, and do not rewrite posted invoice history.
 - Validate exported frames with `src/validation.py` before they are treated as report inputs. A Pandera failure stops the pipeline.
-- Keep money in two-decimal amounts. Null order amounts stay unresolved. Negative amounts fail closed.
+- Keep money in two-decimal amounts. A missing invoice id, amount, or currency fails closed.
 - Write SQL that names its columns, filters with explicit predicates, and reads `q2c` sources. Do not select `*` in committed report queries except for a single-row reconciliation summary that the schema already pins.
 - Write Python with type hints on public functions, `pathlib` paths, and no silent coercion of missing amounts into matched revenue.
-- The source study records neither discount nor tax. Treat those checks as control boundaries, not observed fields.
+- Findings must be derived from invoice fields. Do not assign exposure that the invoice amounts cannot support.
+- Label flagged exposure as review exposure. Missing purchase orders and currency mismatches stay potential.

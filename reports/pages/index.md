@@ -1,46 +1,42 @@
 ---
-title: Synthetic Enterprise Data · Illustrative Q2C Reconciliation Model
+title: Quote-to-cash exception ledger
 ---
 
-Synthetic enterprise data. This illustrative quote-to-cash model uses a fictional 13-order study. Posted invoices and credits stay unchanged.
+Synthetic records. This page reviews a generated invoice batch. Flagged exposure is the amount under review. It is not a confirmed cash loss, and one invoice can appear under more than one rule.
 
 ```sql summary
 select
   source,
+  transaction_count,
   posted_gross,
   posted_credits,
   posted_net,
-  quote_input,
-  quote_matched,
-  quote_variance,
-  quote_zero,
-  quote_unresolved,
-  leakage,
   finding_count,
-  confirmed_exposure
+  confirmed_exposure,
+  potential_exposure
 from q2c.reconciliation
 ```
 
 ```sql rules
-select distinct rule
+select distinct rule as exception_type
 from q2c.exceptions
-order by rule
+order by 1
 ```
 
 ```sql findings
 select
   exception_id,
   '/exceptions/' || exception_id as exception_link,
+  invoice_id,
   order_id,
-  rule,
-  issue,
+  rule as exception_type,
   certainty,
-  severity,
   exposure,
-  disposition
+  disposition as status
 from q2c.exceptions
-where rule like '${inputs.rule.value}'
-order by rule, order_id
+where '${inputs.rule.value}' in ('%', '', 'undefined')
+   or rule = '${inputs.rule.value}'
+order by exception_id
 ```
 
 ```sql exposure_by_rule
@@ -48,37 +44,45 @@ select
   rule,
   sum(exposure) as exposure
 from q2c.exceptions
-where exposure is not null
-  and rule like '${inputs.rule.value}'
+where '${inputs.rule.value}' in ('%', '', 'undefined')
+   or rule = '${inputs.rule.value}'
 group by rule
 order by rule
 ```
 
-<BigValue data={summary} value=posted_net fmt=usd2 title="Posted net"/>
 <BigValue data={summary} value=posted_gross fmt=usd2 title="Posted gross"/>
-<BigValue data={summary} value=confirmed_exposure fmt=usd2 title="Confirmed exposure"/>
-<BigValue data={summary} value=finding_count fmt=num0 title="Study findings"/>
+<BigValue data={summary} value=posted_net fmt=usd2 title="Posted net"/>
+<BigValue data={summary} value=confirmed_exposure fmt=usd2 title="Confirmed review exposure"/>
+<BigValue data={summary} value=potential_exposure fmt=usd2 title="Potential review exposure"/>
+<BigValue data={summary} value=finding_count fmt=num0 title="Findings"/>
 
-Posted gross of $320.00 less $100.00 of credits reconciles to $220.00 net. Confirmed discrepancies total $77.00. Quote amounts partition into matched, variance, zero-dollar, and unresolved buckets with no leakage.
+Posted net is posted gross minus credits. There is no separate cash ledger in this batch, so the page does not report cash leakage. The totals above describe the whole batch. The filter changes the chart and the table. Missing purchase orders and non-USD invoices are potential findings.
 
-<Dropdown data={rules} name=rule value=rule title="Exception type">
+<Dropdown data={rules} name=rule value=exception_type title="Exception type">
   <DropdownOption value="%" valueLabel="All exception types"/>
 </Dropdown>
 
 <BarChart
   data={exposure_by_rule}
-  title="Exposure by exception type"
+  title="Review exposure by rule"
   x=rule
   y=exposure
+  yFmt=usd0
+  swapXY=true
+  rightPadding=28
 />
 
-<DataTable data={findings} search=true rows=12 link=exception_link showLinkCol=true>
-  <Column id=exception_id title="Exception"/>
-  <Column id=order_id title="Order"/>
-  <Column id=rule title="Rule"/>
-  <Column id=issue title="Finding"/>
+<div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+{#each findings as row}
+<a href="/exceptions/{row.exception_id}">{row.exception_id}</a>
+{/each}
+</div>
+
+<DataTable data={findings} search=true rows=15 compact=true link=exception_link>
+  <Column id=exception_id title="Exception ID"/>
+  <Column id=invoice_id title="Invoice"/>
+  <Column id=exception_type title="Rule"/>
   <Column id=certainty title="Certainty"/>
-  <Column id=severity title="Severity"/>
-  <Column id=exposure title="Exposure" fmt=usd2/>
-  <Column id=disposition title="Disposition"/>
+  <Column id=exposure title="Exposure ($)" fmt=usd2/>
+  <Column id=status title="Status"/>
 </DataTable>

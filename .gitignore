@@ -8,4 +8,5 @@ reports/build/
 reports/.svelte-kit/
 reports/.evidence/
 outputs/
+data/
 reports/sources/q2i/

@@ -5,6 +5,6 @@
   export let data;
 </script>
 
-<EvidenceDefaultLayout {data} title="Synthetic Q2C model" neverShowQueries={true}>
+<EvidenceDefaultLayout {data} title="Quote-to-cash ledger" neverShowQueries={true}>
   <slot slot="content" />
 </EvidenceDefaultLayout>

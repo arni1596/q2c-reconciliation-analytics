@@ -1,9 +1,11 @@
 {
-  "name": "my-evidence-project",
+  "name": "quote-to-cash-report",
   "version": "0.0.1",
   "scripts": {
+    "prebuild": "node scripts/expand-dropdown.mjs",
     "build": "evidence build",
     "build:strict": "evidence build:strict",
+    "predev": "node scripts/expand-dropdown.mjs",
     "dev": "evidence dev --open /",
     "test": "evidence build",
     "validate": "python3 ../scripts/validate_report.py",

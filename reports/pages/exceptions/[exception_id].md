@@ -2,33 +2,39 @@
 title: Exception
 ---
 
-Synthetic enterprise data. Illustrative drill-down for one quote-to-cash exception. Posted history is unchanged.
-
-```sql exception
+```sql exception_detail
 select
   exception_id,
+  invoice_id,
   order_id,
   rule,
   issue,
   certainty,
-  severity,
   exposure,
   disposition
 from q2c.exceptions
 where exception_id = '${params.exception_id}'
 ```
 
-<BigValue data={exception} value=exposure fmt=usd2 title="Exposure"/>
-<BigValue data={exception} value=order_id fmt=num0 title="Order"/>
+{#if exception_detail.length === 0}
 
-<DataTable data={exception}>
-  <Column id=exception_id title="Exception"/>
+Exception ID not found. Return to the [quote-to-cash ledger](/).
+
+{:else}
+
+Synthetic record. This finding is review exposure on one invoice.
+
+<BigValue data={exception_detail} value=exposure fmt=usd2 title="Exposure"/>
+
+<DataTable data={exception_detail} compact=true>
+  <Column id=exception_id title="Exception ID"/>
+  <Column id=invoice_id title="Invoice"/>
   <Column id=rule title="Rule"/>
-  <Column id=issue title="Finding"/>
   <Column id=certainty title="Certainty"/>
-  <Column id=severity title="Severity"/>
-  <Column id=exposure title="Exposure" fmt=usd2/>
-  <Column id=disposition title="Disposition"/>
+  <Column id=exposure title="Exposure ($)" fmt=usd2/>
+  <Column id=issue title="Finding"/>
 </DataTable>
 
-[Back to the reconciliation model](/)
+[Back to the quote-to-cash ledger](/)
+
+{/if}

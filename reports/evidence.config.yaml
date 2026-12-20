@@ -1,32 +1,22 @@
 appearance:
-  default: system
-  switcher: true
+  default: light
+  switcher: false
 
 theme:
   colorPalettes:
     default:
       light:
-        - "#236aa4"
-        - "#45a1bf"
-        - "#a5cdee"
-        - "#8dacbf"
-        - "#85c7c6"
-        - "#d2c6ac"
-        - "#f4b548"
-        - "#8f3d56"
-        - "#71b9f4"
-        - "#46a485"
+        - "#1E3A8A"
+        - "#991B1B"
+        - "#334155"
+        - "#64748B"
+        - "#94A3B8"
       dark:
-        - "#236aa4"
-        - "#45a1bf"
-        - "#a5cdee"
-        - "#8dacbf"
-        - "#85c7c6"
-        - "#d2c6ac"
-        - "#f4b548"
-        - "#8f3d56"
-        - "#71b9f4"
-        - "#46a485"
+        - "#1E3A8A"
+        - "#991B1B"
+        - "#334155"
+        - "#64748B"
+        - "#94A3B8"
   colorScales:
     default:
       light:
@@ -37,14 +27,14 @@ theme:
         - "#00008B"
   colors:
     primary:
-      light: "#2563eb"
-      dark: "#3b82f6"
+      light: "#1E3A8A"
+      dark: "#1E3A8A"
     accent:
-      light: "#c2410c"
-      dark: "#fdba74"
+      light: "#991B1B"
+      dark: "#991B1B"
     base:
-      light: "#ffffff"
-      dark: "#09090b"
+      light: "#FBFBF9"
+      dark: "#FBFBF9"
     info:
       light: "#0284c7"
       dark: "#38bdf8"

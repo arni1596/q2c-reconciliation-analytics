@@ -1,13 +1,776 @@
-exception_id,order_id,rule,issue,certainty,severity,exposure,disposition
-1-R01,1,R01,Contract-linked quote and order amounts differ,confirmed,high,25.00,human approval
-2-R02,2,R02,Schedule frequency differs from contract,confirmed,high,,human approval
-3-R03,3,R03,Approved mid-term amendment proration differs,confirmed,high,10.00,human approval
-4-R04,4,R04,Usage has no posted invoice line,confirmed,high,42.00,human approval
-11-R04,11,R04,Usage has no posted invoice line,potential,medium,,unresolved
-5-R05,5,R05,Repeated posted charge needs review,potential,high,100.00,human approval
-6-R06,6,R06,Standard order line has no schedule,confirmed,high,,human approval
-7-R07,7,R07,Zero-dollar quote preserved,informational,info,,auto classify
-8-R08,8,R08,Non-standard billing terms need evidence,potential,medium,,unresolved
-9-R09,9,R09,Posted credit retained as a separate entry,informational,info,,auto classify
-10-R10,10,R10,Missing or contradictory order evidence,potential,high,,unresolved
-13-R10,13,R10,Missing or contradictory order evidence,potential,high,,unresolved
+exception_id,invoice_id,order_id,rule,issue,certainty,severity,exposure,disposition
+Q2C-00001,INV-00211,211,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00002,INV-00223,223,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00003,INV-00422,422,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00004,INV-00446,446,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00005,INV-00633,633,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00006,INV-00669,669,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00007,INV-00844,844,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00008,INV-00892,892,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00009,INV-01055,1055,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00010,INV-01115,1115,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00011,INV-01266,1266,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00012,INV-01338,1338,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00013,INV-01477,1477,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00014,INV-01561,1561,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00015,INV-01688,1688,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00016,INV-01784,1784,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00017,INV-01899,1899,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00018,INV-02007,2007,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00019,INV-02110,2110,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00020,INV-02230,2230,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00021,INV-02321,2321,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00022,INV-02453,2453,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00023,INV-02532,2532,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00024,INV-02676,2676,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00025,INV-02743,2743,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00026,INV-02899,2899,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00027,INV-02954,2954,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00028,INV-03122,3122,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00029,INV-03165,3165,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00030,INV-03345,3345,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00031,INV-03376,3376,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00032,INV-03568,3568,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00033,INV-03587,3587,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00034,INV-03791,3791,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00035,INV-03798,3798,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00036,INV-04009,4009,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00037,INV-04014,4014,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00038,INV-04220,4220,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00039,INV-04237,4237,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00040,INV-04431,4431,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00041,INV-04460,4460,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00042,INV-04642,4642,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00043,INV-04683,4683,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00044,INV-04853,4853,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00045,INV-04906,4906,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00046,INV-05064,5064,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00047,INV-05129,5129,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00048,INV-05275,5275,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00049,INV-05352,5352,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00050,INV-05486,5486,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00051,INV-05575,5575,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00052,INV-05697,5697,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00053,INV-05798,5798,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00054,INV-05908,5908,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00055,INV-06021,6021,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00056,INV-06119,6119,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00057,INV-06244,6244,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00058,INV-06330,6330,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00059,INV-06467,6467,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00060,INV-06541,6541,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00061,INV-06690,6690,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00062,INV-06752,6752,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00063,INV-06913,6913,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00064,INV-06963,6963,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00065,INV-07136,7136,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00066,INV-07174,7174,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00067,INV-07359,7359,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00068,INV-07385,7385,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00069,INV-07582,7582,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00070,INV-07596,7596,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00071,INV-07805,7805,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00072,INV-07807,7807,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00073,INV-08018,8018,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00074,INV-08028,8028,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00075,INV-08229,8229,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00076,INV-08251,8251,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00077,INV-08440,8440,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00078,INV-08474,8474,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00079,INV-08651,8651,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00080,INV-08697,8697,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00081,INV-08862,8862,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00082,INV-08920,8920,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00083,INV-09073,9073,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00084,INV-09143,9143,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00085,INV-09284,9284,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00086,INV-09366,9366,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00087,INV-09495,9495,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00088,INV-09589,9589,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00089,INV-09706,9706,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00090,INV-09812,9812,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00091,INV-09917,9917,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00092,INV-10035,10035,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00093,INV-10128,10128,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00094,INV-10258,10258,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00095,INV-10339,10339,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00096,INV-10481,10481,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00097,INV-10550,10550,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00098,INV-10704,10704,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00099,INV-10761,10761,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00100,INV-10927,10927,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00101,INV-10972,10972,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00102,INV-11150,11150,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00103,INV-11183,11183,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00104,INV-11184,11184,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00105,INV-11373,11373,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00106,INV-11394,11394,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00107,INV-11596,11596,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00108,INV-11605,11605,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00109,INV-11816,11816,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00110,INV-11819,11819,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00111,INV-12027,12027,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00112,INV-12042,12042,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00113,INV-12238,12238,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00114,INV-12265,12265,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00115,INV-12449,12449,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00116,INV-12488,12488,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00117,INV-12660,12660,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00118,INV-12711,12711,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00119,INV-12871,12871,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00120,INV-12934,12934,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00121,INV-13082,13082,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00122,INV-13157,13157,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00123,INV-13293,13293,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00124,INV-13380,13380,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00125,INV-13504,13504,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00126,INV-13603,13603,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00127,INV-13715,13715,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00128,INV-13826,13826,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00129,INV-13926,13926,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00130,INV-14049,14049,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00131,INV-14137,14137,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00132,INV-14272,14272,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00133,INV-14348,14348,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00134,INV-14495,14495,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00135,INV-14559,14559,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00136,INV-14718,14718,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00137,INV-14770,14770,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00138,INV-14941,14941,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00139,INV-14981,14981,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00140,INV-15164,15164,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00141,INV-15192,15192,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00142,INV-15387,15387,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00143,INV-15403,15403,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00144,INV-15610,15610,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00145,INV-15611,15611,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00146,INV-15614,15614,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00147,INV-15825,15825,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00148,INV-15833,15833,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00149,INV-16036,16036,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00150,INV-16056,16056,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00151,INV-16247,16247,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00152,INV-16279,16279,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00153,INV-16458,16458,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00154,INV-16502,16502,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00155,INV-16669,16669,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00156,INV-16725,16725,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00157,INV-16880,16880,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00158,INV-16948,16948,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00159,INV-17091,17091,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00160,INV-17171,17171,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00161,INV-17302,17302,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00162,INV-17394,17394,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00163,INV-17513,17513,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00164,INV-17617,17617,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00165,INV-17724,17724,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00166,INV-17840,17840,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00167,INV-17935,17935,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00168,INV-18063,18063,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00169,INV-18146,18146,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00170,INV-18286,18286,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00171,INV-18357,18357,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00172,INV-18509,18509,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00173,INV-18568,18568,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00174,INV-18732,18732,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00175,INV-18779,18779,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00176,INV-18955,18955,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00177,INV-18990,18990,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00178,INV-19178,19178,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00179,INV-19201,19201,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00180,INV-19401,19401,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00181,INV-19412,19412,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00182,INV-19623,19623,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00183,INV-19624,19624,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00184,INV-19834,19834,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00185,INV-19847,19847,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00186,INV-20045,20045,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00187,INV-20070,20070,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00188,INV-20256,20256,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00189,INV-20293,20293,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00190,INV-20467,20467,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00191,INV-20516,20516,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00192,INV-20678,20678,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00193,INV-20739,20739,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00194,INV-20889,20889,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00195,INV-20962,20962,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00196,INV-21100,21100,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00197,INV-21185,21185,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00198,INV-21311,21311,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00199,INV-21408,21408,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00200,INV-21522,21522,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00201,INV-21631,21631,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00202,INV-21733,21733,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00203,INV-21854,21854,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00204,INV-21944,21944,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00205,INV-22077,22077,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00206,INV-22155,22155,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00207,INV-22300,22300,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00208,INV-22366,22366,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00209,INV-22523,22523,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00210,INV-22577,22577,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00211,INV-22746,22746,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00212,INV-22788,22788,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00213,INV-22969,22969,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00214,INV-22999,22999,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00215,INV-23192,23192,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00216,INV-23210,23210,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00217,INV-23415,23415,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00218,INV-23421,23421,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00219,INV-23632,23632,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00220,INV-23638,23638,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00221,INV-23843,23843,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00222,INV-23861,23861,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00223,INV-24054,24054,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00224,INV-24084,24084,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00225,INV-24265,24265,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00226,INV-24307,24307,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00227,INV-24476,24476,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00228,INV-24530,24530,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00229,INV-24687,24687,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00230,INV-24753,24753,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00231,INV-24898,24898,Billing Mismatches,Invoice amount differs from the order,confirmed,high,12.50,Open
+Q2C-00232,INV-24976,24976,Billing Mismatches,Invoice amount differs from the order,confirmed,high,8.00,Open
+Q2C-00233,INV-00241,241,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,200.94,Open
+Q2C-00234,INV-00482,482,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,236.26,Open
+Q2C-00235,INV-00723,723,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,224.93,Open
+Q2C-00236,INV-00964,964,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,178.84,Open
+Q2C-00237,INV-01205,1205,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,216.08,Open
+Q2C-00238,INV-01446,1446,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,207.54,Open
+Q2C-00239,INV-01687,1687,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,262.10,Open
+Q2C-00240,INV-01928,1928,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,159.14,Open
+Q2C-00241,INV-02169,2169,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,186.76,Open
+Q2C-00242,INV-02410,2410,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,240.24,Open
+Q2C-00243,INV-02651,2651,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,286.34,Open
+Q2C-00244,INV-02892,2892,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,146.24,Open
+Q2C-00245,INV-03133,3133,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,264.24,Open
+Q2C-00246,INV-03374,3374,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,318.79,Open
+Q2C-00247,INV-03615,3615,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,252.91,Open
+Q2C-00248,INV-03856,3856,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,131.18,Open
+Q2C-00249,INV-04097,4097,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,141.04,Open
+Q2C-00250,INV-04338,4338,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,314.86,Open
+Q2C-00251,INV-04579,4579,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,210.63,Open
+Q2C-00252,INV-04820,4820,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,176.02,Open
+Q2C-00253,INV-05061,5061,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,238.08,Open
+Q2C-00254,INV-05302,5302,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,298.37,Open
+Q2C-00255,INV-05543,5543,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,224.14,Open
+Q2C-00256,INV-05784,5784,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,117.33,Open
+Q2C-00257,INV-06025,6025,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,273.42,Open
+Q2C-00258,INV-06266,6266,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,316.62,Open
+Q2C-00259,INV-06507,6507,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,184.81,Open
+Q2C-00260,INV-06748,6748,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,139.06,Open
+Q2C-00261,INV-06989,6989,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,273.23,Open
+Q2C-00262,INV-07230,7230,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,273.61,Open
+Q2C-00263,INV-07471,7471,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,280.54,Open
+Q2C-00264,INV-07712,7712,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,278.34,Open
+Q2C-00265,INV-07953,7953,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,129.97,Open
+Q2C-00266,INV-08194,8194,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,184.48,Open
+Q2C-00267,INV-08435,8435,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,162.82,Open
+Q2C-00268,INV-08676,8676,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,247.10,Open
+Q2C-00269,INV-08917,8917,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,214.28,Open
+Q2C-00270,INV-09158,9158,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,87.08,Open
+Q2C-00271,INV-09399,9399,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,210.76,Open
+Q2C-00272,INV-09640,9640,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,286.95,Open
+Q2C-00273,INV-09881,9881,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,135.50,Open
+Q2C-00274,INV-10122,10122,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,110.08,Open
+Q2C-00275,INV-10363,10363,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,300.08,Open
+Q2C-00276,INV-10604,10604,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,90.17,Open
+Q2C-00277,INV-10845,10845,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,120.06,Open
+Q2C-00278,INV-11086,11086,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,297.65,Open
+Q2C-00279,INV-11327,11327,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,118.48,Open
+Q2C-00280,INV-11568,11568,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,229.07,Open
+Q2C-00281,INV-11809,11809,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,194.66,Open
+Q2C-00282,INV-12050,12050,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,309.44,Open
+Q2C-00283,INV-12291,12291,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,159.61,Open
+Q2C-00284,INV-12532,12532,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,102.10,Open
+Q2C-00285,INV-12773,12773,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,233.83,Open
+Q2C-00286,INV-13014,13014,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,165.35,Open
+Q2C-00287,INV-13255,13255,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,263.30,Open
+Q2C-00288,INV-13496,13496,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,318.35,Open
+Q2C-00289,INV-13737,13737,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,109.87,Open
+Q2C-00290,INV-13978,13978,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,277.20,Open
+Q2C-00291,INV-14219,14219,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,209.08,Open
+Q2C-00292,INV-14460,14460,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,303.24,Open
+Q2C-00293,INV-14701,14701,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,248.97,Open
+Q2C-00294,INV-14942,14942,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,222.40,Open
+Q2C-00295,INV-15183,15183,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,146.76,Open
+Q2C-00296,INV-15424,15424,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,107.06,Open
+Q2C-00297,INV-15665,15665,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,142.24,Open
+Q2C-00298,INV-15906,15906,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,275.80,Open
+Q2C-00299,INV-16147,16147,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,259.63,Open
+Q2C-00300,INV-16388,16388,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,82.41,Open
+Q2C-00301,INV-16629,16629,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,193.96,Open
+Q2C-00302,INV-16870,16870,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,231.42,Open
+Q2C-00303,INV-17111,17111,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,258.23,Open
+Q2C-00304,INV-17352,17352,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,200.85,Open
+Q2C-00305,INV-17593,17593,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,220.84,Open
+Q2C-00306,INV-17834,17834,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,298.63,Open
+Q2C-00307,INV-18075,18075,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,81.76,Open
+Q2C-00308,INV-18316,18316,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,274.44,Open
+Q2C-00309,INV-18557,18557,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,135.65,Open
+Q2C-00310,INV-18798,18798,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,240.28,Open
+Q2C-00311,INV-19039,19039,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,285.80,Open
+Q2C-00312,INV-19280,19280,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,250.36,Open
+Q2C-00313,INV-19521,19521,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,113.73,Open
+Q2C-00314,INV-19762,19762,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,96.25,Open
+Q2C-00315,INV-20003,20003,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,288.47,Open
+Q2C-00316,INV-20244,20244,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,102.45,Open
+Q2C-00317,INV-20485,20485,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,283.18,Open
+Q2C-00318,INV-20726,20726,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,294.95,Open
+Q2C-00319,INV-20967,20967,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,239.47,Open
+Q2C-00320,INV-21208,21208,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,210.20,Open
+Q2C-00321,INV-21449,21449,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,162.49,Open
+Q2C-00322,INV-21690,21690,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,297.01,Open
+Q2C-00323,INV-21931,21931,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,141.65,Open
+Q2C-00324,INV-22172,22172,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,105.41,Open
+Q2C-00325,INV-22413,22413,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,305.07,Open
+Q2C-00326,INV-22654,22654,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,266.59,Open
+Q2C-00327,INV-22895,22895,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,133.41,Open
+Q2C-00328,INV-23136,23136,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,200.37,Open
+Q2C-00329,INV-23377,23377,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,234.12,Open
+Q2C-00330,INV-23618,23618,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,164.16,Open
+Q2C-00331,INV-23859,23859,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,198.51,Open
+Q2C-00332,INV-24100,24100,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,195.44,Open
+Q2C-00333,INV-24341,24341,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,257.29,Open
+Q2C-00334,INV-24582,24582,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,135.50,Open
+Q2C-00335,INV-24823,24823,Currency Mismatches,"Invoice currency is EUR, not USD",potential,medium,195.86,Open
+Q2C-00336,INV-00233,233,Duplicate Invoices,Invoice repeats INV-00232,confirmed,high,159.18,Open
+Q2C-00337,INV-00466,466,Duplicate Invoices,Invoice repeats INV-00465,confirmed,high,141.73,Open
+Q2C-00338,INV-00699,699,Duplicate Invoices,Invoice repeats INV-00698,confirmed,high,171.79,Open
+Q2C-00339,INV-00932,932,Duplicate Invoices,Invoice repeats INV-00931,confirmed,high,151.34,Open
+Q2C-00340,INV-01165,1165,Duplicate Invoices,Invoice repeats INV-01164,confirmed,high,227.40,Open
+Q2C-00341,INV-01398,1398,Duplicate Invoices,Invoice repeats INV-01397,confirmed,high,250.67,Open
+Q2C-00342,INV-01631,1631,Duplicate Invoices,Invoice repeats INV-01630,confirmed,high,104.23,Open
+Q2C-00343,INV-01864,1864,Duplicate Invoices,Invoice repeats INV-01863,confirmed,high,82.15,Open
+Q2C-00344,INV-02097,2097,Duplicate Invoices,Invoice repeats INV-02096,confirmed,high,210.49,Open
+Q2C-00345,INV-02330,2330,Duplicate Invoices,Invoice repeats INV-02329,confirmed,high,240.89,Open
+Q2C-00346,INV-02563,2563,Duplicate Invoices,Invoice repeats INV-02562,confirmed,high,100.18,Open
+Q2C-00347,INV-02796,2796,Duplicate Invoices,Invoice repeats INV-02795,confirmed,high,141.00,Open
+Q2C-00348,INV-03029,3029,Duplicate Invoices,Invoice repeats INV-03028,confirmed,high,167.93,Open
+Q2C-00349,INV-03262,3262,Duplicate Invoices,Invoice repeats INV-03261,confirmed,high,113.53,Open
+Q2C-00350,INV-03495,3495,Duplicate Invoices,Invoice repeats INV-03494,confirmed,high,80.37,Open
+Q2C-00351,INV-03728,3728,Duplicate Invoices,Invoice repeats INV-03727,confirmed,high,150.49,Open
+Q2C-00352,INV-03961,3961,Duplicate Invoices,Invoice repeats INV-03960,confirmed,high,137.16,Open
+Q2C-00353,INV-04194,4194,Duplicate Invoices,Invoice repeats INV-04193,confirmed,high,255.62,Open
+Q2C-00354,INV-04427,4427,Duplicate Invoices,Invoice repeats INV-04426,confirmed,high,236.96,Open
+Q2C-00355,INV-04660,4660,Duplicate Invoices,Invoice repeats INV-04659,confirmed,high,239.46,Open
+Q2C-00356,INV-04893,4893,Duplicate Invoices,Invoice repeats INV-04892,confirmed,high,131.95,Open
+Q2C-00357,INV-05126,5126,Duplicate Invoices,Invoice repeats INV-05125,confirmed,high,173.59,Open
+Q2C-00358,INV-05359,5359,Duplicate Invoices,Invoice repeats INV-05358,confirmed,high,175.79,Open
+Q2C-00359,INV-05592,5592,Duplicate Invoices,Invoice repeats INV-05591,confirmed,high,271.66,Open
+Q2C-00360,INV-05825,5825,Duplicate Invoices,Invoice repeats INV-05824,confirmed,high,112.36,Open
+Q2C-00361,INV-06058,6058,Duplicate Invoices,Invoice repeats INV-06057,confirmed,high,168.47,Open
+Q2C-00362,INV-06291,6291,Duplicate Invoices,Invoice repeats INV-06290,confirmed,high,248.49,Open
+Q2C-00363,INV-06524,6524,Duplicate Invoices,Invoice repeats INV-06523,confirmed,high,289.88,Open
+Q2C-00364,INV-06757,6757,Duplicate Invoices,Invoice repeats INV-06756,confirmed,high,132.27,Open
+Q2C-00365,INV-06990,6990,Duplicate Invoices,Invoice repeats INV-06989,confirmed,high,273.23,Open
+Q2C-00366,INV-07223,7223,Duplicate Invoices,Invoice repeats INV-07222,confirmed,high,191.81,Open
+Q2C-00367,INV-07456,7456,Duplicate Invoices,Invoice repeats INV-07455,confirmed,high,167.94,Open
+Q2C-00368,INV-07689,7689,Duplicate Invoices,Invoice repeats INV-07688,confirmed,high,288.61,Open
+Q2C-00369,INV-07922,7922,Duplicate Invoices,Invoice repeats INV-07921,confirmed,high,269.61,Open
+Q2C-00370,INV-08155,8155,Duplicate Invoices,Invoice repeats INV-08154,confirmed,high,181.65,Open
+Q2C-00371,INV-08388,8388,Duplicate Invoices,Invoice repeats INV-08387,confirmed,high,219.09,Open
+Q2C-00372,INV-08621,8621,Duplicate Invoices,Invoice repeats INV-08620,confirmed,high,256.91,Open
+Q2C-00373,INV-08854,8854,Duplicate Invoices,Invoice repeats INV-08853,confirmed,high,96.45,Open
+Q2C-00374,INV-09087,9087,Duplicate Invoices,Invoice repeats INV-09086,confirmed,high,293.65,Open
+Q2C-00375,INV-09320,9320,Duplicate Invoices,Invoice repeats INV-09319,confirmed,high,156.72,Open
+Q2C-00376,INV-09553,9553,Duplicate Invoices,Invoice repeats INV-09552,confirmed,high,303.01,Open
+Q2C-00377,INV-09786,9786,Duplicate Invoices,Invoice repeats INV-09785,confirmed,high,180.46,Open
+Q2C-00378,INV-10019,10019,Duplicate Invoices,Invoice repeats INV-10018,confirmed,high,264.89,Open
+Q2C-00379,INV-10252,10252,Duplicate Invoices,Invoice repeats INV-10251,confirmed,high,277.84,Open
+Q2C-00380,INV-10485,10485,Duplicate Invoices,Invoice repeats INV-10484,confirmed,high,117.27,Open
+Q2C-00381,INV-10718,10718,Duplicate Invoices,Invoice repeats INV-10717,confirmed,high,131.46,Open
+Q2C-00382,INV-10951,10951,Duplicate Invoices,Invoice repeats INV-10950,confirmed,high,285.68,Open
+Q2C-00383,INV-11184,11184,Duplicate Invoices,Invoice repeats INV-11183,confirmed,high,331.67,Open
+Q2C-00384,INV-11417,11417,Duplicate Invoices,Invoice repeats INV-11416,confirmed,high,209.62,Open
+Q2C-00385,INV-11650,11650,Duplicate Invoices,Invoice repeats INV-11649,confirmed,high,279.95,Open
+Q2C-00386,INV-11883,11883,Duplicate Invoices,Invoice repeats INV-11882,confirmed,high,199.25,Open
+Q2C-00387,INV-12116,12116,Duplicate Invoices,Invoice repeats INV-12115,confirmed,high,108.36,Open
+Q2C-00388,INV-12349,12349,Duplicate Invoices,Invoice repeats INV-12348,confirmed,high,284.41,Open
+Q2C-00389,INV-12582,12582,Duplicate Invoices,Invoice repeats INV-12581,confirmed,high,306.43,Open
+Q2C-00390,INV-12815,12815,Duplicate Invoices,Invoice repeats INV-12814,confirmed,high,273.61,Open
+Q2C-00391,INV-13048,13048,Duplicate Invoices,Invoice repeats INV-13047,confirmed,high,169.53,Open
+Q2C-00392,INV-13281,13281,Duplicate Invoices,Invoice repeats INV-13280,confirmed,high,231.47,Open
+Q2C-00393,INV-13514,13514,Duplicate Invoices,Invoice repeats INV-13513,confirmed,high,213.14,Open
+Q2C-00394,INV-13747,13747,Duplicate Invoices,Invoice repeats INV-13746,confirmed,high,110.59,Open
+Q2C-00395,INV-13980,13980,Duplicate Invoices,Invoice repeats INV-13979,confirmed,high,221.94,Open
+Q2C-00396,INV-14213,14213,Duplicate Invoices,Invoice repeats INV-14212,confirmed,high,205.93,Open
+Q2C-00397,INV-14446,14446,Duplicate Invoices,Invoice repeats INV-14445,confirmed,high,301.97,Open
+Q2C-00398,INV-14679,14679,Duplicate Invoices,Invoice repeats INV-14678,confirmed,high,152.92,Open
+Q2C-00399,INV-14912,14912,Duplicate Invoices,Invoice repeats INV-14911,confirmed,high,204.93,Open
+Q2C-00400,INV-15145,15145,Duplicate Invoices,Invoice repeats INV-15144,confirmed,high,264.14,Open
+Q2C-00401,INV-15378,15378,Duplicate Invoices,Invoice repeats INV-15377,confirmed,high,212.71,Open
+Q2C-00402,INV-15611,15611,Duplicate Invoices,Invoice repeats INV-15610,confirmed,high,305.52,Open
+Q2C-00403,INV-15844,15844,Duplicate Invoices,Invoice repeats INV-15843,confirmed,high,123.85,Open
+Q2C-00404,INV-16077,16077,Duplicate Invoices,Invoice repeats INV-16076,confirmed,high,264.09,Open
+Q2C-00405,INV-16310,16310,Duplicate Invoices,Invoice repeats INV-16309,confirmed,high,309.13,Open
+Q2C-00406,INV-16543,16543,Duplicate Invoices,Invoice repeats INV-16542,confirmed,high,250.22,Open
+Q2C-00407,INV-16776,16776,Duplicate Invoices,Invoice repeats INV-16775,confirmed,high,293.29,Open
+Q2C-00408,INV-17009,17009,Duplicate Invoices,Invoice repeats INV-17008,confirmed,high,213.41,Open
+Q2C-00409,INV-17242,17242,Duplicate Invoices,Invoice repeats INV-17241,confirmed,high,192.16,Open
+Q2C-00410,INV-17475,17475,Duplicate Invoices,Invoice repeats INV-17474,confirmed,high,87.05,Open
+Q2C-00411,INV-17708,17708,Duplicate Invoices,Invoice repeats INV-17707,confirmed,high,226.33,Open
+Q2C-00412,INV-17941,17941,Duplicate Invoices,Invoice repeats INV-17940,confirmed,high,260.80,Open
+Q2C-00413,INV-18174,18174,Duplicate Invoices,Invoice repeats INV-18173,confirmed,high,203.42,Open
+Q2C-00414,INV-18407,18407,Duplicate Invoices,Invoice repeats INV-18406,confirmed,high,224.35,Open
+Q2C-00415,INV-18640,18640,Duplicate Invoices,Invoice repeats INV-18639,confirmed,high,238.67,Open
+Q2C-00416,INV-18873,18873,Duplicate Invoices,Invoice repeats INV-18872,confirmed,high,250.10,Open
+Q2C-00417,INV-19106,19106,Duplicate Invoices,Invoice repeats INV-19105,confirmed,high,158.00,Open
+Q2C-00418,INV-19339,19339,Duplicate Invoices,Invoice repeats INV-19338,confirmed,high,202.15,Open
+Q2C-00419,INV-19572,19572,Duplicate Invoices,Invoice repeats INV-19571,confirmed,high,130.76,Open
+Q2C-00420,INV-19805,19805,Duplicate Invoices,Invoice repeats INV-19804,confirmed,high,80.01,Open
+Q2C-00421,INV-20038,20038,Duplicate Invoices,Invoice repeats INV-20037,confirmed,high,225.52,Open
+Q2C-00422,INV-20271,20271,Duplicate Invoices,Invoice repeats INV-20270,confirmed,high,224.59,Open
+Q2C-00423,INV-20504,20504,Duplicate Invoices,Invoice repeats INV-20503,confirmed,high,176.71,Open
+Q2C-00424,INV-20737,20737,Duplicate Invoices,Invoice repeats INV-20736,confirmed,high,223.42,Open
+Q2C-00425,INV-20970,20970,Duplicate Invoices,Invoice repeats INV-20969,confirmed,high,205.62,Open
+Q2C-00426,INV-21203,21203,Duplicate Invoices,Invoice repeats INV-21202,confirmed,high,198.28,Open
+Q2C-00427,INV-21436,21436,Duplicate Invoices,Invoice repeats INV-21435,confirmed,high,297.22,Open
+Q2C-00428,INV-21669,21669,Duplicate Invoices,Invoice repeats INV-21668,confirmed,high,232.00,Open
+Q2C-00429,INV-21902,21902,Duplicate Invoices,Invoice repeats INV-21901,confirmed,high,143.34,Open
+Q2C-00430,INV-22135,22135,Duplicate Invoices,Invoice repeats INV-22134,confirmed,high,142.91,Open
+Q2C-00431,INV-22368,22368,Duplicate Invoices,Invoice repeats INV-22367,confirmed,high,286.11,Open
+Q2C-00432,INV-22601,22601,Duplicate Invoices,Invoice repeats INV-22600,confirmed,high,143.48,Open
+Q2C-00433,INV-22834,22834,Duplicate Invoices,Invoice repeats INV-22833,confirmed,high,290.12,Open
+Q2C-00434,INV-23067,23067,Duplicate Invoices,Invoice repeats INV-23066,confirmed,high,220.78,Open
+Q2C-00435,INV-23300,23300,Duplicate Invoices,Invoice repeats INV-23299,confirmed,high,213.43,Open
+Q2C-00436,INV-23533,23533,Duplicate Invoices,Invoice repeats INV-23532,confirmed,high,273.64,Open
+Q2C-00437,INV-23766,23766,Duplicate Invoices,Invoice repeats INV-23765,confirmed,high,99.96,Open
+Q2C-00438,INV-23999,23999,Duplicate Invoices,Invoice repeats INV-23998,confirmed,high,244.57,Open
+Q2C-00439,INV-24232,24232,Duplicate Invoices,Invoice repeats INV-24231,confirmed,high,199.11,Open
+Q2C-00440,INV-24465,24465,Duplicate Invoices,Invoice repeats INV-24464,confirmed,high,257.36,Open
+Q2C-00441,INV-24698,24698,Duplicate Invoices,Invoice repeats INV-24697,confirmed,high,178.19,Open
+Q2C-00442,INV-24931,24931,Duplicate Invoices,Invoice repeats INV-24930,confirmed,high,304.92,Open
+Q2C-00443,INV-00227,227,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,304.42,Open
+Q2C-00444,INV-00454,454,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,282.81,Open
+Q2C-00445,INV-00681,681,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,247.06,Open
+Q2C-00446,INV-00908,908,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,142.06,Open
+Q2C-00447,INV-01135,1135,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,136.86,Open
+Q2C-00448,INV-01362,1362,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,248.24,Open
+Q2C-00449,INV-01589,1589,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,251.29,Open
+Q2C-00450,INV-01816,1816,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,312.26,Open
+Q2C-00451,INV-02043,2043,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,173.00,Open
+Q2C-00452,INV-02270,2270,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,121.07,Open
+Q2C-00453,INV-02497,2497,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,294.08,Open
+Q2C-00454,INV-02724,2724,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,132.34,Open
+Q2C-00455,INV-02951,2951,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,151.04,Open
+Q2C-00456,INV-03178,3178,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,300.71,Open
+Q2C-00457,INV-03405,3405,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,123.21,Open
+Q2C-00458,INV-03632,3632,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,249.79,Open
+Q2C-00459,INV-03859,3859,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,217.55,Open
+Q2C-00460,INV-04086,4086,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,206.17,Open
+Q2C-00461,INV-04313,4313,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,262.45,Open
+Q2C-00462,INV-04540,4540,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,220.02,Open
+Q2C-00463,INV-04767,4767,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,301.14,Open
+Q2C-00464,INV-04994,4994,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,154.34,Open
+Q2C-00465,INV-05221,5221,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,156.58,Open
+Q2C-00466,INV-05448,5448,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,234.97,Open
+Q2C-00467,INV-05675,5675,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,279.26,Open
+Q2C-00468,INV-05902,5902,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,241.50,Open
+Q2C-00469,INV-06129,6129,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,271.52,Open
+Q2C-00470,INV-06356,6356,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,283.28,Open
+Q2C-00471,INV-06583,6583,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,307.67,Open
+Q2C-00472,INV-06810,6810,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,82.80,Open
+Q2C-00473,INV-07037,7037,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,95.59,Open
+Q2C-00474,INV-07264,7264,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,127.68,Open
+Q2C-00475,INV-07491,7491,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,159.17,Open
+Q2C-00476,INV-07718,7718,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,197.70,Open
+Q2C-00477,INV-07945,7945,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,230.88,Open
+Q2C-00478,INV-08172,8172,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,93.39,Open
+Q2C-00479,INV-08399,8399,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,185.64,Open
+Q2C-00480,INV-08626,8626,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,170.28,Open
+Q2C-00481,INV-08853,8853,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,96.45,Open
+Q2C-00482,INV-09080,9080,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,172.24,Open
+Q2C-00483,INV-09307,9307,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,284.69,Open
+Q2C-00484,INV-09534,9534,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,132.52,Open
+Q2C-00485,INV-09761,9761,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,178.89,Open
+Q2C-00486,INV-09988,9988,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,189.09,Open
+Q2C-00487,INV-10215,10215,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,313.42,Open
+Q2C-00488,INV-10442,10442,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,305.30,Open
+Q2C-00489,INV-10669,10669,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,179.59,Open
+Q2C-00490,INV-10896,10896,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,239.14,Open
+Q2C-00491,INV-11123,11123,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,313.62,Open
+Q2C-00492,INV-11350,11350,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,168.26,Open
+Q2C-00493,INV-11577,11577,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,189.64,Open
+Q2C-00494,INV-11804,11804,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,251.78,Open
+Q2C-00495,INV-12031,12031,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,195.72,Open
+Q2C-00496,INV-12258,12258,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,143.36,Open
+Q2C-00497,INV-12485,12485,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,83.18,Open
+Q2C-00498,INV-12712,12712,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,240.43,Open
+Q2C-00499,INV-12939,12939,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,209.36,Open
+Q2C-00500,INV-13166,13166,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,231.44,Open
+Q2C-00501,INV-13393,13393,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,262.48,Open
+Q2C-00502,INV-13620,13620,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,195.06,Open
+Q2C-00503,INV-13847,13847,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,152.34,Open
+Q2C-00504,INV-14074,14074,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,224.10,Open
+Q2C-00505,INV-14301,14301,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,246.24,Open
+Q2C-00506,INV-14528,14528,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,152.68,Open
+Q2C-00507,INV-14755,14755,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,251.32,Open
+Q2C-00508,INV-14982,14982,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,255.03,Open
+Q2C-00509,INV-15209,15209,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,281.10,Open
+Q2C-00510,INV-15436,15436,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,254.84,Open
+Q2C-00511,INV-15663,15663,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,209.41,Open
+Q2C-00512,INV-15890,15890,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,128.45,Open
+Q2C-00513,INV-16117,16117,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,206.33,Open
+Q2C-00514,INV-16344,16344,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,172.62,Open
+Q2C-00515,INV-16571,16571,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,295.31,Open
+Q2C-00516,INV-16798,16798,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,184.00,Open
+Q2C-00517,INV-17025,17025,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,206.27,Open
+Q2C-00518,INV-17252,17252,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,161.19,Open
+Q2C-00519,INV-17479,17479,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,302.61,Open
+Q2C-00520,INV-17706,17706,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,121.14,Open
+Q2C-00521,INV-17933,17933,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,300.43,Open
+Q2C-00522,INV-18160,18160,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,219.25,Open
+Q2C-00523,INV-18387,18387,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,263.14,Open
+Q2C-00524,INV-18614,18614,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,250.31,Open
+Q2C-00525,INV-18841,18841,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,296.12,Open
+Q2C-00526,INV-19068,19068,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,285.82,Open
+Q2C-00527,INV-19295,19295,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,277.00,Open
+Q2C-00528,INV-19522,19522,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,131.54,Open
+Q2C-00529,INV-19749,19749,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,236.76,Open
+Q2C-00530,INV-19976,19976,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,232.85,Open
+Q2C-00531,INV-20203,20203,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,317.69,Open
+Q2C-00532,INV-20430,20430,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,119.41,Open
+Q2C-00533,INV-20657,20657,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,283.58,Open
+Q2C-00534,INV-20884,20884,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,102.76,Open
+Q2C-00535,INV-21111,21111,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,311.69,Open
+Q2C-00536,INV-21338,21338,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,311.99,Open
+Q2C-00537,INV-21565,21565,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,239.97,Open
+Q2C-00538,INV-21792,21792,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,151.81,Open
+Q2C-00539,INV-22019,22019,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,107.92,Open
+Q2C-00540,INV-22246,22246,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,105.48,Open
+Q2C-00541,INV-22473,22473,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,189.19,Open
+Q2C-00542,INV-22700,22700,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,117.62,Open
+Q2C-00543,INV-22927,22927,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,243.47,Open
+Q2C-00544,INV-23154,23154,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,114.04,Open
+Q2C-00545,INV-23381,23381,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,199.56,Open
+Q2C-00546,INV-23608,23608,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,210.02,Open
+Q2C-00547,INV-23835,23835,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,290.41,Open
+Q2C-00548,INV-24062,24062,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,262.22,Open
+Q2C-00549,INV-24289,24289,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,295.87,Open
+Q2C-00550,INV-24516,24516,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,269.40,Open
+Q2C-00551,INV-24743,24743,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,237.99,Open
+Q2C-00552,INV-24970,24970,Missing Purchase Orders,Posted invoice has no purchase order,potential,medium,226.32,Open
+Q2C-00553,INV-00211,211,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00554,INV-00422,422,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00555,INV-00633,633,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00556,INV-00844,844,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00557,INV-01055,1055,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00558,INV-01266,1266,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00559,INV-01477,1477,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00560,INV-01688,1688,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00561,INV-01899,1899,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00562,INV-02110,2110,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00563,INV-02321,2321,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00564,INV-02532,2532,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00565,INV-02743,2743,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00566,INV-02954,2954,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00567,INV-03165,3165,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00568,INV-03376,3376,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00569,INV-03587,3587,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00570,INV-03798,3798,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00571,INV-04009,4009,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00572,INV-04220,4220,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00573,INV-04431,4431,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00574,INV-04642,4642,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00575,INV-04853,4853,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00576,INV-05064,5064,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00577,INV-05275,5275,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00578,INV-05486,5486,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00579,INV-05697,5697,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00580,INV-05908,5908,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00581,INV-06119,6119,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00582,INV-06330,6330,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00583,INV-06541,6541,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00584,INV-06752,6752,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00585,INV-06963,6963,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00586,INV-07174,7174,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00587,INV-07385,7385,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00588,INV-07596,7596,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00589,INV-07807,7807,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00590,INV-08018,8018,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00591,INV-08229,8229,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00592,INV-08440,8440,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00593,INV-08651,8651,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00594,INV-08862,8862,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00595,INV-09073,9073,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00596,INV-09284,9284,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00597,INV-09495,9495,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00598,INV-09706,9706,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00599,INV-09917,9917,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00600,INV-10128,10128,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00601,INV-10339,10339,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00602,INV-10550,10550,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00603,INV-10761,10761,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00604,INV-10972,10972,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00605,INV-11183,11183,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00606,INV-11184,11184,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00607,INV-11394,11394,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00608,INV-11605,11605,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00609,INV-11816,11816,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00610,INV-12027,12027,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00611,INV-12238,12238,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00612,INV-12449,12449,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00613,INV-12660,12660,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00614,INV-12871,12871,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00615,INV-13082,13082,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00616,INV-13293,13293,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00617,INV-13504,13504,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00618,INV-13715,13715,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00619,INV-13926,13926,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00620,INV-14137,14137,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00621,INV-14348,14348,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00622,INV-14559,14559,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00623,INV-14770,14770,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00624,INV-14981,14981,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00625,INV-15192,15192,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00626,INV-15403,15403,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00627,INV-15614,15614,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00628,INV-15825,15825,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00629,INV-16036,16036,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00630,INV-16247,16247,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00631,INV-16458,16458,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00632,INV-16669,16669,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00633,INV-16880,16880,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00634,INV-17091,17091,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00635,INV-17302,17302,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00636,INV-17513,17513,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00637,INV-17724,17724,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00638,INV-17935,17935,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00639,INV-18146,18146,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00640,INV-18357,18357,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00641,INV-18568,18568,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00642,INV-18779,18779,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00643,INV-18990,18990,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00644,INV-19201,19201,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00645,INV-19412,19412,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00646,INV-19623,19623,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00647,INV-19834,19834,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00648,INV-20045,20045,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00649,INV-20256,20256,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00650,INV-20467,20467,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00651,INV-20678,20678,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00652,INV-20889,20889,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00653,INV-21100,21100,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00654,INV-21311,21311,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00655,INV-21522,21522,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00656,INV-21733,21733,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00657,INV-21944,21944,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00658,INV-22155,22155,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00659,INV-22366,22366,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00660,INV-22577,22577,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00661,INV-22788,22788,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00662,INV-22999,22999,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00663,INV-23210,23210,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00664,INV-23421,23421,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00665,INV-23632,23632,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00666,INV-23843,23843,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00667,INV-24054,24054,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00668,INV-24265,24265,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00669,INV-24476,24476,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00670,INV-24687,24687,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00671,INV-24898,24898,Pricing Discrepancies,Invoice amount differs from the quote,confirmed,high,12.50,Open
+Q2C-00672,INV-00239,239,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00673,INV-00478,478,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00674,INV-00717,717,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00675,INV-00956,956,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00676,INV-01195,1195,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00677,INV-01434,1434,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00678,INV-01673,1673,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00679,INV-01912,1912,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00680,INV-02151,2151,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00681,INV-02390,2390,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00682,INV-02629,2629,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00683,INV-02868,2868,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00684,INV-03107,3107,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00685,INV-03346,3346,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00686,INV-03585,3585,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00687,INV-03824,3824,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00688,INV-04063,4063,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00689,INV-04302,4302,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00690,INV-04541,4541,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00691,INV-04780,4780,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00692,INV-05019,5019,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00693,INV-05258,5258,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00694,INV-05497,5497,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00695,INV-05736,5736,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00696,INV-05975,5975,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00697,INV-06214,6214,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00698,INV-06453,6453,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00699,INV-06692,6692,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00700,INV-06931,6931,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00701,INV-07170,7170,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00702,INV-07409,7409,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00703,INV-07648,7648,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00704,INV-07887,7887,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00705,INV-08126,8126,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00706,INV-08365,8365,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00707,INV-08604,8604,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00708,INV-08843,8843,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00709,INV-09082,9082,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00710,INV-09321,9321,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00711,INV-09560,9560,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00712,INV-09799,9799,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00713,INV-10038,10038,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00714,INV-10277,10277,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00715,INV-10516,10516,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00716,INV-10755,10755,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00717,INV-10994,10994,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00718,INV-11233,11233,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00719,INV-11472,11472,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00720,INV-11711,11711,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00721,INV-11950,11950,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00722,INV-12189,12189,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00723,INV-12428,12428,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00724,INV-12667,12667,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00725,INV-12906,12906,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00726,INV-13145,13145,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00727,INV-13384,13384,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00728,INV-13623,13623,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00729,INV-13862,13862,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00730,INV-14101,14101,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00731,INV-14340,14340,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00732,INV-14579,14579,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00733,INV-14818,14818,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00734,INV-15057,15057,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00735,INV-15296,15296,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00736,INV-15535,15535,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00737,INV-15774,15774,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00738,INV-16013,16013,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00739,INV-16252,16252,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00740,INV-16491,16491,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00741,INV-16730,16730,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00742,INV-16969,16969,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00743,INV-17208,17208,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00744,INV-17447,17447,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00745,INV-17686,17686,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00746,INV-17925,17925,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00747,INV-18164,18164,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00748,INV-18403,18403,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00749,INV-18642,18642,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00750,INV-18881,18881,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00751,INV-19120,19120,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00752,INV-19359,19359,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00753,INV-19598,19598,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00754,INV-19837,19837,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00755,INV-20076,20076,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00756,INV-20315,20315,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00757,INV-20554,20554,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00758,INV-20793,20793,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00759,INV-21032,21032,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00760,INV-21271,21271,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00761,INV-21510,21510,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00762,INV-21749,21749,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00763,INV-21988,21988,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00764,INV-22227,22227,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00765,INV-22466,22466,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00766,INV-22705,22705,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00767,INV-22944,22944,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00768,INV-23183,23183,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00769,INV-23422,23422,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00770,INV-23661,23661,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00771,INV-23900,23900,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00772,INV-24139,24139,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00773,INV-24378,24378,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00774,INV-24617,24617,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open
+Q2C-00775,INV-24856,24856,Tax Discrepancies,Posted tax differs from 8% of the invoice amount,confirmed,high,1.25,Open

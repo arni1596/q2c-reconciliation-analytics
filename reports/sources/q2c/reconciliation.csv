@@ -1,0 +1,2 @@
+source,posted_gross,posted_credits,posted_net,quote_input,quote_matched,quote_variance,quote_zero,quote_unresolved,leakage,finding_count,confirmed_exposure
+SQLite · data/q2i.sqlite,320.00,100.00,220.00,1200.00,900.00,100.00,0.00,200.00,0.00,12,77.00

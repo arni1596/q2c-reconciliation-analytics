@@ -16,6 +16,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from reconciliation import reconcile as reconcile_ledger
+
 ROOT = Path(__file__).resolve().parent
 SQLITE_CANDIDATES = (
     ROOT / "data" / "q2i.sqlite",
@@ -564,31 +566,11 @@ def detect_exceptions(ledger: dict) -> list[dict]:
 
 
 def reconciliation(ledger: dict) -> dict:
-    invoices = {row["id"]: row for row in ledger["invoice"]}
-    posted_gross = sum(
-        (
-            money(line["amount"])
-            for line in ledger["invoice_line"]
-            if invoices.get(line["invoice_id"], {}).get("posted")
-        ),
-        Decimal("0.00"),
-    )
-    lines = {row["id"]: row for row in ledger["invoice_line"]}
-    posted_credits = sum(
-        (
-            money(credit["amount"])
-            for credit in ledger["credit_adjustment"]
-            if credit["posted"]
-            and invoices.get(lines.get(credit["invoice_line_id"], {}).get("invoice_id"), {}).get(
-                "posted"
-            )
-        ),
-        Decimal("0.00"),
-    )
+    totals = reconcile_ledger(ledger)
     return {
-        "posted_gross": posted_gross,
-        "posted_credits": posted_credits,
-        "posted_net": posted_gross - posted_credits,
+        "posted_gross": totals["posted_gross"],
+        "posted_credits": totals["posted_credits"],
+        "posted_net": totals["posted_net"],
     }
 
 

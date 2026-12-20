@@ -3,3 +3,9 @@ __pycache__/
 .venv/
 .streamlit/secrets.toml
 .pytest_cache/
+reports/node_modules/
+reports/build/
+reports/.svelte-kit/
+reports/.evidence/
+outputs/
+reports/sources/q2i/

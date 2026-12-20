@@ -1,38 +1,74 @@
-# Quote-to-invoice review
+# Synthetic quote-to-invoice reconciliation
 
-Interactive triage desk for quote-to-invoice exceptions. The app applies the original R01–R10 study rules to a fictional 13-order ledger, then lets a reviewer compare quote and invoice evidence and record an override or rejection.
+Live Cloudflare Pages URL: `CLOUDFLARE_PAGES_URL_PLACEHOLDER`
 
-This workspace did not contain the source investigation files. The detection rules, schema, and sample findings are ported from [quote-to-invoice-exception-intelligence](https://github.com/arni1596/quote-to-invoice-exception-intelligence). If `data/q2i.sqlite` or `outputs/exceptions.csv` is present, the app uses those files. Otherwise it falls back to the same fictional sample in `app.py`.
+Demo: `DEMO_GIF_PLACEHOLDER`
 
-## What the review shows
+This memo covers a fictional quote-to-invoice study, a tested reconciliation pipeline, and a static Evidence report. The records are synthetic enterprise data. The figures describe review exposure, not collected cash.
 
-- Revenue at risk, open exceptions, clean match rate, and average variance
-- Filters for exception type and status
-- Flagged invoices beside a quote-versus-invoice comparison
-- **Approve Override** and **Reject Invoice**, which update the queue in the current session
+## Findings
 
-Posted invoices and credits stay unchanged. Decisions are session-only and are not a durable audit log.
+- Posted gross is **$320.00**. Posted credits are **$100.00**. Posted net is **$220.00**.
+- The study produces **12 findings** across 13 orders. Order 12 stays clear.
+- Confirmed discrepancies total **$77.00**: $25.00 on order 1, $10.00 on order 3, and $42.00 on order 4.
+- A possible duplicate on order 5 adds **$100.00** of potential exposure. That amount is a review flag, not a posted correction.
+- Quote amounts of **$1,200.00** partition into matched, commercial variance, zero-dollar, and unresolved buckets with zero leakage.
 
-## Run locally
+## V1 and V2
+
+| | V1 triage desk | V2 reconciliation report |
+| --- | --- | --- |
+| Surface | Streamlit review desk | Static Evidence report |
+| Question | Which invoice should a reviewer open next? | Does the posted ledger reconcile, and where is the exposure? |
+| Decisions | Session-only approve or reject | Read-only. Posted history stays unchanged. |
+| Checks | Rule findings and live filters | Pandera schemas, pytest falsification tests, and a static build |
+| Trade-off | Fast case handling, no durable audit trail | Durable report, no in-page decision capture |
+
+V2 is the reporting layer. V1 remains the interactive desk in `app.py`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[SQLite or built-in ledger] --> B[Exception rules R01-R10]
+  A --> C[Reconciliation buckets]
+  B --> D[Pandera validation]
+  C --> D
+  D --> E[reports/sources/q2c]
+  E --> F[Evidence DuckDB sources]
+  F --> G[Static Evidence report]
+  D --> H[pytest]
+```
+
+`pipeline.py` loads the ledger, reruns the study checks, validates the exports, and writes CSV and Parquet sources. Evidence queries those files through DuckDB.
+
+## Quickstart
 
 ```sh
 pip install -r requirements.txt
-streamlit run app.py
+cd reports && npm ci && cd ..
+make test
+make build
+make dev
 ```
 
-Then open the local URL Streamlit prints.
+`make validate` checks the exported schemas and the report SQL. `make build` refreshes the DuckDB sources and writes the static site.
 
-## Validate the rules
+The current `evidence-dev/template` is Evidence Studio. Its `evidence validate` command passed on a Studio copy of these pages. That copy could not query the local DuckDB extract, and `evidence dev` returned an internal error without a warehouse login. This report therefore uses the last static Evidence template, which queries `sources/q2c/` and builds a site that can be hosted on Cloudflare Pages.
 
-```sh
-python -m unittest tests/test_rules.py
-```
+## Controls
 
-The sample should produce 12 findings. Order 12 stays clear. Posted gross is $320.00, credits are $100.00, and net is $220.00.
+- Null tax or discount is treated as zero. Negative tax, discount, invoice, or order amounts fail closed.
+- A null order amount stays unresolved. It is never coerced into matched revenue.
+- Discount above 100% of the quote, and tax above 25% of the taxable base, fall outside the boundary.
+- Tax variance within $0.01 is accepted. A larger variance is flagged.
 
 ## Limitations
 
-- Records are fictional. Do not load real customer invoices into this demo.
-- Review decisions reset when the Streamlit session ends.
-- The proration rule uses elapsed calendar days and one represented amendment charge, matching the original study.
-- SQLite loading expects the study table names from the original schema.
+- The study has no recorded discount or tax amounts. Those checks are control boundaries for later inputs.
+- Review decisions in the Streamlit desk are session-only.
+- The Cloudflare Pages URL and demo GIF at the top of this memo are not live links yet.
+- Evidence table search is fuzzy, so a search for `R01` can also return `R10` rows.
+- On a narrow screen, the findings table keeps later columns off the right edge until the table is scrolled.
+- The exception-type dropdown shows the first rules in the open list. Later rules appear when you type them into the dropdown search.
+- An unknown exception URL returns an empty result instead of a not-found page.

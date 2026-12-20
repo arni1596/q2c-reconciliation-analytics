@@ -1,6 +1,10 @@
 # Quote-to-cash exception review
 
-Live report: https://q2c-reconciliation.pages.dev
+Repository: https://github.com/arni1596/q2c-reconciliation-analytics
+
+Live report: https://b6d9d6dc.q2c-reconciliation.pages.dev
+
+Deployment alias: https://cursor-analytics-engineering.q2c-reconciliation.pages.dev
 
 This project compares synthetic quote, order, and invoice records and flags discrepancies before the batch is treated as clean. Python applies the rules, Pandera checks the exported tables, and Evidence builds a static report from those tables through DuckDB.
 

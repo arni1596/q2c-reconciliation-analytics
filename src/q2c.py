@@ -8,7 +8,7 @@ potential until a person reviews the invoice.
 from __future__ import annotations
 
 import random
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 CENT = Decimal("0.01")
 TOLERANCE = Decimal("0.01")
@@ -30,13 +30,18 @@ class Q2CError(ValueError):
     """Raised when a record cannot be reconciled without inventing an amount."""
 
 
-def money(value) -> Decimal:
+def money(value: object) -> Decimal:
     if value is None or value == "":
         raise Q2CError("amount is missing")
-    amount = Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
-    if amount < 0:
-        raise Q2CError(f"amount cannot be negative: {amount}")
-    return amount
+    try:
+        amount = Decimal(str(value))
+        if not amount.is_finite():
+            raise Q2CError("amount must be finite")
+        if amount < 0:
+            raise Q2CError(f"amount cannot be negative: {amount}")
+        return amount.quantize(CENT, rounding=ROUND_HALF_UP)
+    except InvalidOperation as exc:
+        raise Q2CError("amount is not a valid decimal") from exc
 
 
 def _text(value) -> str | None:

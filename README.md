@@ -1,5 +1,7 @@
 # Quote-to-cash exception review
 
+> Archived companion study. For the primary billing reconciliation project and its current demonstration, see [billing-reconciliation](https://github.com/arni1596/billing-reconciliation). This repository preserves the separate Evidence/DuckDB experiment and its limitations.
+
 Live report: https://b6d9d6dc.q2c-reconciliation.pages.dev
 
 This project compares synthetic quote, order, and invoice records and flags discrepancies before the batch is treated as clean. Python applies the rules, Pandera checks the exported tables, and Evidence builds a static report from those tables through DuckDB.
